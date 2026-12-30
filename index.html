@@ -4,29 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rapport de Projet : Application de Gestion de Formation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
-    <style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600..800&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230d3b2e'/%3E%3Cpath d='M8 44V20h7l7 12 7-12h7v24' fill='none' stroke='%23eef2ea' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M40 20h18M49 20v24' fill='none' stroke='%23e0b04a' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0d3b2e">
+<style>
+/* ===== Design system "the board" — tokens shared with montassartayachi.me ===== */
+:root {
+  --mask: #0d3b2e; --mask-deep: #0a2f25; --mask-raised: #114636;
+  --trace: #2f6b55; --silk: #eef2ea; --silk-dim: #a7c0b3;
+  --pad: #e0b04a; --pad-soft: #f0cf86; --fault: #f2a08e; --on-pad: #0a2f25;
+  --display: "Big Shoulders", "Arial Narrow", sans-serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  color-scheme: dark;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background-color: var(--mask);
+  background-image: radial-gradient(circle at 1px 1px, color-mix(in oklab, var(--trace) 55%, transparent) 1px, transparent 0);
+  background-size: 24px 24px;
+  color: var(--silk); font-family: var(--sans);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.75rem, 7vw, 5rem); font-weight: 800; line-height: .92; }
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+h3 { font-size: 1.5rem; }
+p { text-wrap: pretty; }
+img, svg, video { max-width: 100%; }
+pre { max-width: 100%; overflow-x: auto; }
+button, input, select, textarea { font-family: inherit; }
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { background: var(--mask); color: var(--silk); border: 1px solid var(--trace); border-radius: .25rem; }
+@media (max-width: 640px) { table { display: block; max-width: 100%; overflow-x: auto; } code { overflow-wrap: anywhere; } pre code { overflow-wrap: normal; } }
+::selection { background: var(--pad); color: var(--on-pad); }
+:focus-visible { outline: 2px solid var(--pad); outline-offset: 3px; border-radius: 2px; }
+.board-bar { border-bottom: 1px solid color-mix(in oklab, var(--trace) 60%, transparent); background: var(--mask); width: 100%; }
+.board-bar > div, .board-foot > div { box-sizing: border-box; width: 100%; max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; }
+.board-bar > div { min-height: 4rem; }
+.board-bar .board-name { font: 700 1.5rem/1 var(--display); letter-spacing: -0.025em; color: var(--silk); text-decoration: none; }
+.board-bar .board-name:hover { color: var(--pad); }
+.board-foot { border-top: 1px solid color-mix(in oklab, var(--trace) 60%, transparent); background: var(--mask-deep); width: 100%; position: relative; z-index: 1; text-align: left; }
+.board-foot > div { padding-block: 2rem; font: 400 .875rem/1.6 var(--sans); color: var(--silk-dim); }
+.board-foot a { display: inline-block; padding: .5rem 0; margin-left: 1.5rem; color: var(--silk); text-decoration: underline; text-decoration-color: var(--trace); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.board-foot a:first-child { margin-left: 0; }
+.board-foot a:hover { color: var(--pad); text-decoration-color: var(--pad); }
+@media (min-width: 768px) { .board-bar > div, .board-foot > div { padding-inline: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+@media print {
+  :root { --mask: #fff; --mask-deep: #fff; --mask-raised: #f3f5f2; --trace: #9db3a9; --silk: #14211c; --silk-dim: #41534b; --pad: #7a5a12; --pad-soft: #7a5a12; --fault: #a03a24; --on-pad: #fff; color-scheme: light; }
+  body { background-image: none; }
+  .board-bar, .board-foot { display: none; }
+}
+/* ===== Page styles ===== */
         body {
-            font-family: 'Montserrat', Arial, sans-serif;
-            background: #f8f8ff;
-            color: #222;
+            font-family: var(--sans);
+            background-color: var(--mask);
+            color: var(--silk);
             margin: 0;
             padding: 0 0 40px 0;
         }
         .cover {
             text-align: center;
             padding: 60px 20px 40px 20px;
-            background: linear-gradient(135deg, #e3f0ff 0%, #f8f8ff 100%);
-            border-bottom: 2px solid #2980b9;
+            background: var(--mask-deep);
+            border-bottom: 2px solid var(--pad);
         }
         .cover h1 {
             font-size: 2.6em;
-            color: #2b547e;
+            color: var(--silk);
             margin-bottom: 0.2em;
         }
         .cover h3 {
             font-size: 1.4em;
-            color: #2980b9;
+            color: var(--silk);
             margin-top: 0;
         }
         .cover .authors {
@@ -35,19 +87,19 @@
         }
         .cover .year {
             font-weight: bold;
-            color: #b7950b;
+            color: var(--pad);
             margin-top: 10px;
         }
         main {
             max-width: 900px;
             margin: 30px auto;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px #0001;
+            background: var(--mask-deep);
+            border-radius: .25rem;
+            box-shadow: none;
             padding: 36px 32px 32px 32px;
         }
         h2, h3, h4 {
-            color: #2b547e;
+            color: var(--silk);
         }
         ul, ol {
             margin-left: 25px;
@@ -56,31 +108,31 @@
             display: block;
             margin: 18px auto;
             max-width: 100%;
-            border: 1px solid #2980b9;
-            border-radius: 6px;
-            background: #f8f8ff;
+            border: 1px solid var(--trace);
+            border-radius: .25rem;
+            background: var(--mask-deep);
         }
         .section-title {
-            border-left: 6px solid #2980b9;
+            border-left: 6px solid var(--pad);
             padding-left: 14px;
             margin-top: 40px;
             margin-bottom: 18px;
             font-size: 1.5em;
-            background: linear-gradient(90deg, #e3f0ff 0%, #fff 100%);
+            background: var(--mask-raised);
         }
         .annexes {
             margin-top: 35px;
             font-style: italic;
-            color: #888;
+            color: var(--silk-dim);
         }
         .capture-block {
             margin-bottom: 20px;
         }
         .toc-nav {
-            background: linear-gradient(90deg, #e3f0ff 0%, #fff 100%);
-            border: 1.5px solid #2980b9;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px #0001;
+            background: var(--mask-raised);
+            border: 1.5px solid var(--trace);
+            border-radius: .25rem;
+            box-shadow: none;
             max-width: 420px;
             margin: 32px auto 40px auto;
             padding: 22px 30px 18px 30px;
@@ -88,7 +140,7 @@
         }
         .toc-title {
             font-weight: bold;
-            color: #2b547e;
+            color: var(--silk);
             font-size: 1.25em;
             margin-bottom: 13px;
             letter-spacing: 1px;
@@ -102,14 +154,14 @@
             margin-bottom: 8px;
         }
         .toc-list li a {
-            color: #2980b9;
+            color: var(--pad);
             text-decoration: none;
             font-size: 1.08em;
             padding-left: 5px;
             transition: color 0.2s;
         }
         .toc-list li a:hover {
-            color: #174c7c;
+            color: var(--silk);
             text-decoration: underline;
         }
         .toc-list ul.toc-sub {
@@ -117,14 +169,14 @@
             margin-bottom: 5px;
             margin-left: 18px;
             padding-left: 14px;
-            border-left: 2px solid #b2c6e2;
+            border-left: 2px solid var(--trace);
         }
         .toc-list ul.toc-sub li {
             margin-bottom: 3px;
             font-size: 0.98em;
         }
         .toc-list ul.toc-sub li a {
-            color: #2262a8;
+            color: var(--pad);
             font-size: 1em;
             padding-left: 2px;
         }
@@ -132,7 +184,7 @@
             margin-bottom: 18px;
         }
         .archi-section h3 {
-            color: #174c7c;
+            color: var(--silk);
             margin-top: 10px;
             margin-bottom: 7px;
             font-size: 1.15em;
@@ -142,13 +194,19 @@
             margin-left: 18px;
             margin-bottom: 0;
         }
-    </style>
+    
+.cover img { max-width: 42% !important; height: auto; background: var(--silk); padding: .5rem; border-radius: .25rem; box-sizing: border-box; }
+.board-foot { margin-bottom: -40px; } .cover div:has(> img) { max-width: 100%; }
+
+</style>
 </head>
 <body>
+<div class="board-bar"><div><a class="board-name" href="https://montassartayachi.me/">Montassar Tayachi</a></div></div>
+
     <div class="cover">
-        <div style="display: flex; justify-content: center;">
-            <img src="images/utm.png" alt="Université de Tunis El Manar" style="max-width: 200px; margin-bottom: 18px; display: block; margin-left: auto; margin-right: auto;"/>
-            <img src="images/isi.png" alt="Institut Supérieur d'Informatique" style="max-width: 220px; margin-bottom: 24px; display: block; margin-left: auto; margin-right: auto;"/>
+        <div style="display: flex; justify-content: center">
+            <img src="images/utm.png" alt="Université de Tunis El Manar" style="max-width: 200px; margin-bottom: 18px; display: block; margin-left: auto; margin-right: auto"/>
+            <img src="images/isi.png" alt="Institut Supérieur d'Informatique" style="max-width: 220px; margin-bottom: 24px; display: block; margin-left: auto; margin-right: auto"/>
         </div>
         <h1>Application de Gestion de Formation</h1>
         <h3>Mini Projet - Base de Données</h3>
@@ -156,7 +214,7 @@
             <strong>Réalisé par :</strong><br>
             Montassar Tayachi<br>
             Nermine Bouzidi<br>
-            <span style="font-weight:bold">Classe : 1ING4</span>
+            <span style="font-weight: bold">Classe : 1ING4</span>
         </div>
         <div class="year">Année universitaire 2024/2025</div>
     </div>
@@ -320,5 +378,6 @@
             Annexes : diagrammes UML, extraits du cahier des charges, captures d’écran.
         </div>
     </main>
+<div class="board-foot" role="contentinfo"><div><span>Montassar Tayachi</span><span><a href="https://montassartayachi.me/#projects">Tous les projets</a><a href="https://github.com/MontassarTayachi/rapport-projetBD">Code source</a></span></div></div>
 </body>
 </html>
